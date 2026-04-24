@@ -985,12 +985,12 @@ main{margin-left:var(--sidebar-w);padding:40px 32px 80px;max-width:1360px;positi
         </div>
         <div style="margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">병종별 타겟팅 룰</div>
         <table class="gen">
-          <thead><tr><th>병종</th><th>역할</th><th>타겟팅 특성</th><th>예시</th></tr></thead>
+          <thead><tr><th>용병대</th><th>병종</th><th>역할</th><th>타겟팅 특성</th><th>예시</th></tr></thead>
           <tbody>
-            <tr><td><strong style="color:var(--gold);">🐎 기병</strong></td><td>고속 돌격</td><td>자기 행에 적이 없으면 다른 행을 <strong>뒷열부터</strong>(col 3→1) 공격 — 후방 강습</td><td>1번 기병: 상대 1·4·7 비면 → 8·5·2 → 9·6·3 순</td></tr>
-            <tr><td><strong style="color:var(--red);">🗡 창병</strong></td><td>관통 보병</td><td>평타가 <strong>자동 관통</strong> — 타겟 + 바로 뒷열 동위 동시 타격 (chain 없음)</td><td>1번 창병 → 상대 1 타겟 시 1,4 동시. 4 비고 7 있어도 7은 제외. 4 타겟 시 7 있으면 4,7 동시</td></tr>
-            <tr><td><strong style="color:var(--sky);">🏹 궁병</strong></td><td>저격 원거리</td><td>첫 타겟 <strong>동일 슬롯 번호</strong> 우선 저격, 없으면 기본 룰</td><td>5번 궁병 → 상대 5 우선. 5 없으면 일반 룰 (같은 행 우선)</td></tr>
-            <tr><td><strong style="color:var(--jade);">🛡 방어병</strong></td><td>수성 탱커</td><td>기본 룰 — 같은 행 앞열(col 1→3)부터, 없으면 다음 행으로</td><td>1번 방어병 → 상대 1 → 4 → 7, row 1 비면 row 2, 3 순</td></tr>
+            <tr><td><strong class="merc" data-img="기병대" style="color:var(--gold);">기병대</strong></td><td><strong style="color:var(--gold);">🐎 기병</strong></td><td>고속 돌격</td><td>자기 행에 적이 없으면 다른 행을 <strong>뒷열부터</strong>(col 3→1) 공격 — 후방 강습</td><td>1번 기병: 상대 1·4·7 비면 → 8·5·2 → 9·6·3 순</td></tr>
+            <tr><td><strong class="merc" data-img="창병대" style="color:var(--red);">창병대</strong></td><td><strong style="color:var(--red);">🗡 창병</strong></td><td>관통 보병</td><td>평타가 <strong>자동 관통</strong> — 타겟 + 바로 뒷열 동위 동시 타격 (chain 없음)</td><td>1번 창병 → 상대 1 타겟 시 1,4 동시. 4 비고 7 있어도 7은 제외. 4 타겟 시 7 있으면 4,7 동시</td></tr>
+            <tr><td><strong class="merc" data-img="궁병대" style="color:var(--sky);">궁병대</strong></td><td><strong style="color:var(--sky);">🏹 궁병</strong></td><td>저격 원거리</td><td>첫 타겟 <strong>동일 슬롯 번호</strong> 우선 저격, 없으면 기본 룰</td><td>5번 궁병 → 상대 5 우선. 5 없으면 일반 룰 (같은 행 우선)</td></tr>
+            <tr><td><strong class="merc" data-img="검방대" style="color:var(--jade);">검방대</strong></td><td><strong style="color:var(--jade);">🛡 방어병</strong></td><td>수성 탱커</td><td>기본 룰 — 같은 행 앞열(col 1→3)부터, 없으면 다음 행으로</td><td>1번 방어병 → 상대 1 → 4 → 7, row 1 비면 row 2, 3 순</td></tr>
           </tbody>
         </table>
       </div>
@@ -5069,7 +5069,7 @@ window.addEventListener('load', () => { wmReset(); initCanvas(); buildConfig('at
     return null;
   }
   function initMercTargets(){
-    document.querySelectorAll('#sec-world .hc2-unit, #sec-world table.gen td:first-child strong, #sec-lobby .callout-body strong')
+    document.querySelectorAll('#sec-world table.gen td:first-child strong.merc, #sec-lobby .callout-body strong')
       .forEach(normalizeMerc);
   }
   function show(el){
@@ -5102,7 +5102,7 @@ window.addEventListener('load', () => { wmReset(); initCanvas(); buildConfig('at
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMercTargets);
   else initMercTargets();
   document.addEventListener('mouseover',e=>{
-    const el=e.target.closest('.merc,#sec-world .hc2-unit,#sec-world table.gen td:first-child strong,#sec-lobby .callout-body strong');
+    const el=e.target.closest('.merc,#sec-lobby .callout-body strong');
     if(el)show(el);
   });
   document.addEventListener('mouseout',e=>{const el=e.target.closest('.merc');if(el)hide();});
